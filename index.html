@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>College Canteen | Token Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="brand">
+            College Canteen
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+
+            <p class="eyebrow">CANTEEN MANAGEMENT SYSTEM</p>
+
+            <h1>Token Queue Management</h1>
+
+            <p class="intro-text">
+                Manage your canteen tokens easily.
+                Take a token, check the queue and wait for your turn.
+            </p>
+
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <p>Now Serving Next</p>
+
+                <h2 id="nextToken">---</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Students Waiting</p>
+
+                <h2 id="waiting">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Total Served</p>
+
+                <h2 id="served">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Last Served</p>
+
+                <h2 id="lastServed">---</h2>
+
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">STUDENT AREA</p>
+                        <h2>Get Your Token</h2>
+                    </div>
+
+                </div>
+
+                <p class="description">
+                    Generate a token to join the canteen queue.
+                    Students are served in first-come-first-served order.
+                </p>
+
+                <button
+                    class="button button-primary"
+                    id="addButton"
+                    onclick="addToken()">
+
+                    Generate New Token
+
+                </button>
+
+                <p class="small-note">
+                    Maximum waiting capacity: 5 students
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">ADMIN AREA</p>
+                        <h2>Queue Controls</h2>
+                    </div>
+
+                </div>
+
+                <p class="description">
+                    Canteen staff can serve the next student
+                    and manage the waiting queue.
+                </p>
+
+                <div class="button-group">
+
+                    <button
+                        class="button button-success"
+                        id="serveButton"
+                        onclick="serveToken()">
+
+                        Serve Next Student
+
+                    </button>
+
+                    <button
+                        class="button button-secondary"
+                        onclick="resetQueue()">
+
+                        Reset Queue
+
+                    </button>
+
+                </div>
+
+                <p class="small-note">
+                    Serving always follows FIFO order.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="panel queue-panel">
+
+            <div class="queue-heading">
+
+                <div>
+                    <p class="eyebrow">LIVE QUEUE</p>
+                    <h2>Waiting Students</h2>
+                </div>
+
+                <span class="capacity" id="capacity">
+                    0 / 5
+                </span>
+
+            </div>
+
+            <div class="queue-list" id="queue">
+
+                <p class="empty-message">
+                    No students are waiting.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="message-area">
+
+            <p id="message" role="status" aria-live="polite">
+                Welcome to the college canteen.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            College Canteen Token Queue Management System
+        </p>
+
+        <p class="footer-subtitle">
+            Developed using C Programming and Data Structures
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
